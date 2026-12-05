@@ -1,0 +1,43 @@
+# Private writer endpoint, using the accepted catalog backend.
+services:
+  thrift:
+    image: ${P15_SPARK_IMAGE:?Verified Spark image required}
+    entrypoint: [python, /probe/start_thrift.py]
+    volumes:
+      - ../scripts/start_thrift.py:/probe/start_thrift.py:ro
+    environment:
+      MINIO_ACCESS_KEY: ${P15_STORAGE_USER:?Required}
+      MINIO_SECRET_KEY: ${P15_STORAGE_PASSWORD:?Required}
+      P15_BUCKET: ${P15_BUCKET:?Unique fixture bucket required}
+    networks:
+      backend: {}
+      writer:
+        aliases: [writer-sql]
+    mem_limit: 6g
+    cpus: 2
+    healthcheck:
+      test: [CMD, python, -c, 'import socket; socket.create_connection(("writer-sql", 10000), timeout=2).close()']
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  dbt:
+    image: ${P15_DBT_IMAGE:?Verified dbt image required}
+    profiles: [tools]
+    volumes:
+      - ../scripts/dbt_fixture.py:/probe/dbt_fixture.py:ro
+      - ../dbt:/work:ro
+      - ${P15_WRITER_DIR:?Required}/results:/results
+    environment:
+      P15_SCHEMA: ${P15_SCHEMA:?Unique namespace required}
+      P15_BUCKET: ${P15_BUCKET}
+      DBT_PROFILES_DIR: /work
+      DBT_SEND_ANONYMOUS_USAGE_STATS: 'false'
+      DO_NOT_TRACK: '1'
+    networks: [writer]
+    mem_limit: 1g
+    cpus: 1
+networks:
+  backend:
+    external: true
+    name: ${P15_BACKEND_NETWORK:?Accepted backend required}
+  writer: {internal: true}

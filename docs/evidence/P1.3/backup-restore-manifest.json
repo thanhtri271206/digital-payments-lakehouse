@@ -1,0 +1,118 @@
+{
+  "checked_at_utc": "2026-12-03T14:47:02.804698+00:00",
+  "status": "PASS",
+  "entries": [
+    {
+      "label": "dp-kafka-0",
+      "source_container": "dp-kafka",
+      "source_volume": "f447341ede7c9332081a4a2e574ac1e208d60b8521d7a9abd20f573d2162ad99",
+      "destination": "/etc/kafka/secrets",
+      "archive_sha256": "d94c5ad2b304372dd619a77d15a425f0ff556fe4d0fafd7c88e81f021baa7573",
+      "archive_bytes": 10240,
+      "files": 0,
+      "restore_volume": "dp-recovery-p1-3-20261203-v3-dp-kafka-0",
+      "restore_verified": true
+    },
+    {
+      "label": "dp-kafka-1",
+      "source_container": "dp-kafka",
+      "source_volume": "165b6456d02e38562a6f7ee3511b1822fd2bf8f1633ea02b55a1ac00275765f1",
+      "destination": "/mnt/shared/config",
+      "archive_sha256": "e048360924a29c42bc5339ef2865c6408a1e03bb2fb381e8fa64df0f34f3dd96",
+      "archive_bytes": 10240,
+      "files": 0,
+      "restore_volume": "dp-recovery-p1-3-20261203-v3-dp-kafka-1",
+      "restore_verified": true
+    },
+    {
+      "label": "dp-kafka-2",
+      "source_container": "dp-kafka",
+      "source_volume": "8dc977276d850581113ec6c7f2e4c4db0ff3bfcdba33aa105d0d83e93fd06524",
+      "destination": "/var/lib/kafka/data",
+      "archive_sha256": "d94c5ad2b304372dd619a77d15a425f0ff556fe4d0fafd7c88e81f021baa7573",
+      "archive_bytes": 10240,
+      "files": 0,
+      "restore_volume": "dp-recovery-p1-3-20261203-v3-dp-kafka-2",
+      "restore_verified": true
+    },
+    {
+      "label": "dp-minio-0",
+      "source_container": "dp-minio",
+      "source_volume": "44ca2495df7ae9c78592d0b8d4d43bf9b1bb166f4d5275c2405983ec22719886",
+      "destination": "/data",
+      "archive_sha256": "25a29623f1bbfde708814a30cffdfe2f74cc8956a53e5ca388cd39de1272a76d",
+      "archive_bytes": 2775040,
+      "files": 225,
+      "restore_volume": "dp-recovery-p1-3-20261203-v3-dp-minio-0",
+      "restore_verified": true
+    },
+    {
+      "label": "dp-kafka-kafka-logs",
+      "source_container": "dp-kafka",
+      "destination": "/tmp/kafka-logs",
+      "archive_sha256": "6b12c1385f7827b6f4d6f45a468a74c764bc9ecaa4a9653871e655b519246c6c",
+      "archive_bytes": 148753408,
+      "files": 46,
+      "restore_volume": "dp-recovery-p1-3-20261203-v3-dp-kafka-kafka-logs",
+      "restore_verified": true
+    },
+    {
+      "label": "dp-spark-pytest-silver-31",
+      "source_container": "dp-spark",
+      "destination": "/tmp/pytest-silver-31",
+      "source_archive_sha256": "2c87ad1b41c0dd8385e5fb69392b5c2b1aa3c02758641ae366faaacaf4ffa012",
+      "omitted_aliases": [
+        "pytest-silver-31/test_available_now_checkpoint_current",
+        "pytest-silver-31/test_breaker_preserves_quarantcurrent",
+        "pytest-silver-31/test_empty_and_small_all_invalcurrent",
+        "pytest-silver-31/test_gate_pass_and_idempotent_current",
+        "pytest-silver-31/test_generate_batch_export_jsocurrent",
+        "pytest-silver-31/test_retry_after_partial_sink_current"
+      ],
+      "archive_sha256": "bdc509836309309c1e6ff477e01790a004817e3f18e20b8967b064840a7175bd",
+      "archive_bytes": 266240,
+      "files": 54,
+      "restore_volume": "dp-recovery-p1-3-20261203-v3-dp-spark-pytest-silver-31",
+      "restore_verified": true
+    },
+    {
+      "label": "dp-spark-pytest-silver-32",
+      "source_container": "dp-spark",
+      "destination": "/tmp/pytest-silver-32",
+      "source_archive_sha256": "b10baedb5d1f1bc31506c24e78d0c08618949f154cb13d5e9eb300bb4b8c6642",
+      "omitted_aliases": [
+        "pytest-silver-32/test_conflicting_ids_fail_withcurrent",
+        "pytest-silver-32/test_dedup_across_batches_watecurrent",
+        "pytest-silver-32/test_deterministic_simulator_gcurrent",
+        "pytest-silver-32/test_late_correction_retries_acurrent",
+        "pytest-silver-32/test_partial_failure_freezes_wcurrent",
+        "pytest-silver-32/test_streaming_checkpoint_restcurrent"
+      ],
+      "archive_sha256": "36f09c9fabb38e8b35a3f75e825020e54854f6a25301ec0af7f9573af690c44a",
+      "archive_bytes": 849920,
+      "files": 208,
+      "restore_volume": "dp-recovery-p1-3-20261203-v3-dp-spark-pytest-silver-32",
+      "restore_verified": true
+    },
+    {
+      "label": "dp-spark-pytest-silver-32-regression",
+      "source_container": "dp-spark",
+      "destination": "/tmp/pytest-silver-32-regression",
+      "source_archive_sha256": "0454a72d89c5b58af6da20e0eb772d787f0a5b58fc4fa3f05cde9f96f76dc1eb",
+      "omitted_aliases": [
+        "pytest-silver-32-regression/test_available_now_checkpoint_current",
+        "pytest-silver-32-regression/test_breaker_preserves_quarantcurrent",
+        "pytest-silver-32-regression/test_dedup_across_batches_watecurrent",
+        "pytest-silver-32-regression/test_empty_and_small_all_invalcurrent",
+        "pytest-silver-32-regression/test_gate_pass_and_idempotent_current",
+        "pytest-silver-32-regression/test_generate_batch_export_jsocurrent",
+        "pytest-silver-32-regression/test_retry_after_partial_sink_current"
+      ],
+      "archive_sha256": "b0a91bee95c090d592af9678959c66c89da8ca33438ebbb7ca61f5be7db8da78",
+      "archive_bytes": 460800,
+      "files": 100,
+      "restore_volume": "dp-recovery-p1-3-20261203-v3-dp-spark-pytest-silver-32-regression",
+      "restore_verified": true
+    }
+  ]
+}

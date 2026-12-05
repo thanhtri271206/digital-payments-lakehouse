@@ -1,0 +1,16 @@
+{
+  "source_hashes_match": true,
+  "junit": {
+    "tests": 119,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime_assertions": 32,
+  "successful_dbt_builds": 4,
+  "relative_links_checked": 126,
+  "fixture_secret_scan_passed": true,
+  "no_running_containers": true,
+  "changed_file_count": 30,
+  "negative_preflight_controls": 2
+}

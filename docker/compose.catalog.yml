@@ -1,0 +1,72 @@
+# Administrative compatibility fixture only. No consumer-auth/governance claim.
+services:
+  postgres:
+    image: ${P15_POSTGRES_IMAGE:?Pinned candidate required}
+    environment:
+      POSTGRES_USER: bootstrap
+      POSTGRES_PASSWORD: ${P15_POSTGRES_PASSWORD:?Required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ${P15_PRIVATE_DIR:?Required}/postgres-init.sql:/docker-entrypoint-initdb.d/10-hms.sql:ro
+    networks: [data]
+    mem_limit: 512m
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U bootstrap']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  hms:
+    image: ${P15_HMS_IMAGE:?Built candidate required}
+    depends_on:
+      postgres: {condition: service_healthy}
+    volumes:
+      - ./catalog/start-hms.sh:/probe/start-hms.sh:ro
+      - ${P15_PRIVATE_DIR}/hive-site.xml:/opt/hive/conf/hive-site.xml:ro
+    networks: [data]
+    mem_limit: 2g
+  minio:
+    image: ${P15_MINIO_IMAGE:?Pinned candidate required}
+    environment:
+      MINIO_ROOT_USER: ${P15_STORAGE_USER:?Required}
+      MINIO_ROOT_PASSWORD: ${P15_STORAGE_PASSWORD:?Required}
+    command: server /data
+    volumes: [objects:/data]
+    networks: [data]
+    mem_limit: 1g
+    healthcheck:
+      test: [CMD-SHELL, 'mc alias set probe http://localhost:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}" >/dev/null && mc ready probe >/dev/null']
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  trino:
+    image: ${P15_TRINO_IMAGE:?Pinned candidate required}
+    depends_on:
+      hms: {condition: service_started}
+      minio: {condition: service_healthy}
+    volumes:
+      - ${P15_PRIVATE_DIR}/trino:/etc/trino:ro
+    networks: [data, inspection]
+    ports: ['127.0.0.1::8080']
+    mem_limit: 4g
+  spark:
+    image: digital-payments-spark:p1.1
+    profiles: [tools]
+    volumes:
+      - ../src:/app/src:ro
+      - ../scripts:/app/scripts:ro
+    environment:
+      PYTHONPATH: /app/src
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${P15_STORAGE_USER}
+      MINIO_SECRET_KEY: ${P15_STORAGE_PASSWORD}
+      PYSPARK_SUBMIT_ARGS: --master local[2] --driver-memory 2g pyspark-shell
+    networks: [data]
+    mem_limit: 6g
+    cpus: 2
+    entrypoint: [python, scripts/write_catalog_fixture.py]
+volumes:
+  pgdata: {}
+  objects: {}
+networks:
+  data: {internal: true}
+  inspection: {}

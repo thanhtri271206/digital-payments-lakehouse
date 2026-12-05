@@ -1,0 +1,6 @@
+interface:
+  display_name: "DE Project Mentor"
+  short_description: "Resume planned DE work, verify it, and explain decisions"
+  default_prompt: "Use $de-project-mentor to inspect this repository, continue the next eligible milestone batch, run the appropriate checks, and write Vietnamese learning notes with interview answers."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "project": "dp-catalog-f9b7a7d6",
+  "stage": "accepted",
+  "images": {
+    "POSTGRES": {
+      "candidate_ref": "postgres:16",
+      "digest": "postgres@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+      "id": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+      "size_bytes": 166208812
+    },
+    "HMS": {
+      "candidate_ref": "digital-payments-hms:p1.5",
+      "digest": "digital-payments-hms@sha256:8026e1c7d18fbb87a49d1d365a424aa68c67a88686449c5c1c9e34acff63fe22",
+      "id": "sha256:8026e1c7d18fbb87a49d1d365a424aa68c67a88686449c5c1c9e34acff63fe22",
+      "size_bytes": 642927125
+    },
+    "TRINO": {
+      "candidate_ref": "trinodb/trino:latest",
+      "digest": "trinodb/trino@sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
+      "id": "sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
+      "size_bytes": 1123594175
+    },
+    "MINIO": {
+      "candidate_ref": "pgsty/silo:latest",
+      "digest": "pgsty/silo@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+      "id": "sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+      "size_bytes": 60007956
+    }
+  },
+  "trino_version": "484",
+  "postgres_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "hms_table_rows": "1",
+  "resource_sample": [
+    "{\"BlockIO\":\"0B / 406kB\",\"CPUPerc\":\"0.14%\",\"Container\":\"70d78c875a15a54b36fb096fe944a6e9ebafeb2904e71feb8456e473a2ea2d6c\",\"ID\":\"70d78c875a15\",\"MemPerc\":\"12.65%\",\"MemUsage\":\"259.1MiB / 2GiB\",\"Name\":\"dp-catalog-f9b7a7d6-hms-1\",\"NetIO\":\"167kB / 179kB\",\"PIDs\":\"37\"}",
+    "{\"BlockIO\":\"0B / 360kB\",\"CPUPerc\":\"13.80%\",\"Container\":\"4866c9955258dde57c31cd098cfc96770bbde046911de1037f4aac84d0bc34ed\",\"ID\":\"4866c9955258\",\"MemPerc\":\"7.82%\",\"MemUsage\":\"80.05MiB / 1GiB\",\"Name\":\"dp-catalog-f9b7a7d6-minio-1\",\"NetIO\":\"113kB / 84.3kB\",\"PIDs\":\"17\"}",
+    "{\"BlockIO\":\"0B / 90.5MB\",\"CPUPerc\":\"0.06%\",\"Container\":\"4543f54761762b12c5714c683b8ced684db394b4ad0025f77a48d3a01e5109e5\",\"ID\":\"4543f5476176\",\"MemPerc\":\"14.09%\",\"MemUsage\":\"72.12MiB / 512MiB\",\"Name\":\"dp-catalog-f9b7a7d6-postgres-1\",\"NetIO\":\"174kB / 159kB\",\"PIDs\":\"26\"}",
+    "{\"BlockIO\":\"0B / 3.13MB\",\"CPUPerc\":\"4.49%\",\"Container\":\"7c0f4cc44da1e236a5bc660e084d05ddfcf53ca9ff48af85ea09d12df302dde6\",\"ID\":\"7c0f4cc44da1\",\"MemPerc\":\"25.13%\",\"MemUsage\":\"1.005GiB / 4GiB\",\"Name\":\"dp-catalog-f9b7a7d6-trino-1\",\"NetIO\":\"55.4kB / 95.5kB\",\"PIDs\":\"250\"}"
+  ],
+  "observed_rows": [
+    [
+      1,
+      9223372036854775807,
+      "2026-12-03 00:00:00",
+      "bigint"
+    ],
+    [
+      2,
+      0,
+      "2026-12-03 01:00:00",
+      "bigint"
+    ]
+  ],
+  "appended_commit_visible": true,
+  "bigint_exact": true,
+  "utc_exact": true,
+  "services_stopped": true
+}

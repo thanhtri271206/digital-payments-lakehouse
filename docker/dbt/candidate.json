@@ -1,0 +1,19 @@
+{
+  "candidate_only": true,
+  "status": "writer_subgate_candidate",
+  "image_ref": "digital-payments-dbt:p1.5",
+  "image_id": "sha256:07b5950adb1c27bc43e8a06fb7aae123abcd1f996c3d004148fe7b92f8790d69",
+  "spark_base_id": "sha256:0fa93b3ec99212ad6f0b68a22ef57e0f309e6eae9c268a39bee79624d2382526",
+  "versions": {
+    "dbt-core": "1.12.8",
+    "dbt-spark": "1.11.1",
+    "PyHive": "0.7.0",
+    "thrift": "0.22.0",
+    "pure-sasl": "0.6.2"
+  },
+  "build_source_sha256": {
+    "docker/dbt/Dockerfile": "a3ce557ca18c2952015627dc3e2b1ce7486ec2900ce8aa94c81ff98d0f75c46a",
+    "tools/dbt/pyproject.toml": "20b72338e1eac202e9de8291c7b1e56df021c191e5bc2fbedde9753299e6bf11",
+    "tools/dbt/uv.lock": "d0fb91b962781c8ccc988cf3fb0b1fe51da91a9b90b3aad1ddce38564c3ba5af"
+  }
+}

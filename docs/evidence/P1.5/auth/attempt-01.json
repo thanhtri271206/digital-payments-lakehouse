@@ -1,0 +1,57 @@
+{
+  "status": "FAIL",
+  "project": "dp-trino-auth-c5682406",
+  "catalog_project": "dp-catalog-f9b7a7d6",
+  "started_at": "2026-12-03T17:32:38.312777+00:00",
+  "checks": [
+    {
+      "name": "ops_exact_scope",
+      "pass": true
+    },
+    {
+      "name": "ops_cross_scope_empty",
+      "pass": true
+    },
+    {
+      "name": "ops_write_denied",
+      "pass": true
+    },
+    {
+      "name": "ops_system_catalog_denied",
+      "pass": true
+    },
+    {
+      "name": "finance_exact_scope",
+      "pass": true
+    },
+    {
+      "name": "finance_cross_scope_empty",
+      "pass": true
+    },
+    {
+      "name": "finance_write_denied",
+      "pass": true
+    },
+    {
+      "name": "finance_system_catalog_denied",
+      "pass": true
+    },
+    {
+      "name": "missing_password_denied",
+      "pass": true
+    },
+    {
+      "name": "wrong_password_denied",
+      "pass": true
+    }
+  ],
+  "stage": "scope-and-denial",
+  "trino_image": "sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
+  "audit_image": "sha256:0fa93b3ec99212ad6f0b68a22ef57e0f309e6eae9c268a39bee79624d2382526",
+  "trino_version": "484",
+  "failure_type": "QueryError",
+  "failure": "PERMISSION_DENIED",
+  "auth_services_stopped": true,
+  "catalog_services_stopped": true,
+  "finished_at": "2026-12-03T17:34:01.268257+00:00"
+}

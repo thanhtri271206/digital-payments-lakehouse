@@ -28,10 +28,17 @@ build-backend = "uv_build"
 dev = [
     "ruff>=0.17.2",
 ]
+spark = [
+    "pyspark==3.5.3",
+    "delta-spark==3.2.0",
+]
 
 [tool.ruff]
 line-length = 88
 target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
 
 [tool.ruff.lint]
 select = [

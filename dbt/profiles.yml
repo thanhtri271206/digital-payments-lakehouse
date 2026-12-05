@@ -1,0 +1,17 @@
+payments_writer:
+  target: fixture
+  outputs:
+    fixture:
+      type: spark
+      method: thrift
+      host: writer-sql
+      port: 10000
+      auth: NOSASL
+      user: dbt-writer
+      schema: "{{ env_var('P15_SCHEMA') }}"
+      threads: 1
+      connect_timeout: 5
+      connect_retries: 0
+      retry_all: false
+      server_side_parameters:
+        spark.sql.session.timeZone: UTC

@@ -1,0 +1,47 @@
+{
+  "candidate_only": true,
+  "status": "catalog_read_subgate_accepted",
+  "versions": {
+    "HMS": "3.1.3",
+    "PostgreSQL": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "Trino": "484",
+    "Spark": "3.5.3",
+    "Delta": "3.2.0"
+  },
+  "images": {
+    "POSTGRES": {
+      "candidate_ref": "postgres:16",
+      "digest": "postgres@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+      "id": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+      "size_bytes": 166208812
+    },
+    "HMS": {
+      "candidate_ref": "digital-payments-hms:p1.5",
+      "digest": "digital-payments-hms@sha256:8026e1c7d18fbb87a49d1d365a424aa68c67a88686449c5c1c9e34acff63fe22",
+      "id": "sha256:8026e1c7d18fbb87a49d1d365a424aa68c67a88686449c5c1c9e34acff63fe22",
+      "size_bytes": 642927125
+    },
+    "TRINO": {
+      "candidate_ref": "trinodb/trino:latest",
+      "digest": "trinodb/trino@sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
+      "id": "sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
+      "size_bytes": 1123594175
+    },
+    "MINIO": {
+      "candidate_ref": "pgsty/silo:latest",
+      "digest": "pgsty/silo@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+      "id": "sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+      "size_bytes": 60007956
+    }
+  },
+  "jdbc": {
+    "version": "42.7.12",
+    "sha256": "31fbf6f06b2217fb51d5100cee51b22625cc81640da0679b47914e54c1e6377c"
+  },
+  "source_sha256": {
+    "docker/catalog/Dockerfile.hms": "da761caf7774df63b6ad34121f3193bd659076431b9395d0f5788ee6325d5947",
+    "docker/catalog/start-hms.sh": "c5f0c8d9083b8cbf6ceb01ceac7466b7cb5ae3fbd316af8b23a9c6639fe2df86",
+    "docker/compose.catalog.yml": "e55e49d3f67554344fcea577f04502d22446abb3c5ef14c2e5e83714475ed56e",
+    "scripts/write_catalog_fixture.py": "42a91deb2bf700b2a113b07130565f98ede8fefbc221a06ce7b913abf0dcf0e7"
+  }
+}

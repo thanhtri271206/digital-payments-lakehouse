@@ -1,0 +1,6 @@
+{
+  "mode": "recovery",
+  "status": "PASS",
+  "recovered_events": 3,
+  "stable_event_ids": true
+}

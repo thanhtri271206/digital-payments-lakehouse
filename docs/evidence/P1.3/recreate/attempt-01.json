@@ -1,0 +1,9 @@
+{
+  "project": "dp-p13-261970be",
+  "checked_at_utc": "2026-12-03T15:15:16.803240+00:00",
+  "status": "FAIL",
+  "kafka_volume": "dp-p13-261970be-kafka",
+  "minio_volume": "dp-p13-261970be-minio",
+  "failure_type": "RuntimeError",
+  "clones_stopped": true
+}

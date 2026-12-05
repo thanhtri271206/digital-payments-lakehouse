@@ -1,0 +1,28 @@
+P1.4 batch files (not pre-existing unrelated dirty work):
+README.md
+src/simulator/delivery.py
+src/simulator/payment_generator.py
+src/digital_payments_lakehouse/bronze/ingest_payment_events.py
+tests/unit/test_delivery.py
+scripts/check_source_reliability.py
+scripts/accept_source_reliability.py
+docs/README.md
+docs/planning/source_reliability.md
+docs/planning/implementation_roadmap.md
+docs/planning/phases/phase_01_foundation.md
+docs/planning/state/project-state.md
+docs/planning/state/sessions/2026-12-03-p1-4-source.md
+docs/reviews/system_consistency_review.md
+docs/learning/P1.4/2026-12-03-source-reliability.md
+docs/evidence/P1.4/2026-12-03-source-reliability.md
+docs/evidence/P1.4/unit.xml
+docs/evidence/P1.4/outage.json
+docs/evidence/P1.4/recovery.json
+docs/evidence/P1.4/loss.json
+docs/evidence/P1.4/result.json
+docs/evidence/P1.4/p1-4-export-result.json
+docs/evidence/P1.4/files-changed.txt
+
+Private/ignored test artifacts retained under .tmp/p1-4-live-01,
+.tmp/p1-4-unit.xml, .tmp/p1-4-export-result.json and .tmp/p14-cli-events.json.
+Original and adopted deployment volumes/checkpoints unchanged; .env unchanged.

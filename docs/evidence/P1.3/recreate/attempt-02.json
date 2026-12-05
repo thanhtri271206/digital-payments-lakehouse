@@ -1,0 +1,17 @@
+{
+  "project": "dp-p13-7b24baa2",
+  "checked_at_utc": "2026-12-03T15:16:51.891886+00:00",
+  "status": "PASS",
+  "kafka_volume": "dp-p13-7b24baa2-kafka",
+  "minio_volume": "dp-p13-7b24baa2-minio",
+  "legacy_objects": 172,
+  "legacy_partitions": 6,
+  "legacy_checkpoint_objects": 10,
+  "legacy_delta_log_objects": 9,
+  "recreated_containers": 2,
+  "objects_after_recreate": 173,
+  "partitions_after_recreate": 7,
+  "kafka_marker_recovered": true,
+  "object_content_sha256_unchanged": true,
+  "clones_stopped": true
+}

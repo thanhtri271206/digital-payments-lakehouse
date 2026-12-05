@@ -1,0 +1,15 @@
+{
+  "scripts/accept_dbt_writer.py": "98e98e0508c030d38667dbc27428db8145012ca37af498be95f554568d15f4ac",
+  "scripts/start_thrift.py": "b7b96c5ef5595828deac4d2869fb7ed4ce17e90281920d72ef9439eabd70ba0a",
+  "scripts/dbt_fixture.py": "f043dea616dac21fc8a7137e1a7ddd9c7c7f4db15569817db000e6a87b7d8633",
+  "docker/compose.dbt.yml": "1ec0c310401a0191e8ee96b9cea9feea6855d6cdd318917f0a3961fe519f34b6",
+  "docker/dbt/Dockerfile": "a3ce557ca18c2952015627dc3e2b1ce7486ec2900ce8aa94c81ff98d0f75c46a",
+  "tools/dbt/pyproject.toml": "20b72338e1eac202e9de8291c7b1e56df021c191e5bc2fbedde9753299e6bf11",
+  "tools/dbt/uv.lock": "d0fb91b962781c8ccc988cf3fb0b1fe51da91a9b90b3aad1ddce38564c3ba5af",
+  "docker/dbt/candidate.json": "b2b5b16d748734b0322997a0778496882b9d605f370d4b7511dfa045c42c009f",
+  "dbt/dbt_project.yml": "c83e1dc41e9ed645cb39752a864ee6bedb63a7f57033ccbac516658340abcf28",
+  "dbt/models/payments.sql": "b641d075fdbdaaed7d5a649f6b13fb0a77c2614fc4033ec2b84076a26cf6ad7f",
+  "dbt/models/schema.yml": "0da640a081ec73f7694c3e0fde64b8acd2b9af9bec412ab573d4617b0a5dd4b4",
+  "dbt/profiles.yml": "5ad0727e1a7ad249683d509b69576a0bf39639c391619a8d4720d31eda339e17",
+  "tests/unit/test_dbt_acceptance.py": "54ca053d7f9fdf9915f4193196252f1e9b4009b36f539dab8c02d2b4c221a851"
+}

@@ -1,0 +1,210 @@
+{
+  "status": "PASS",
+  "project": "dp-trino-auth-234fa7e9",
+  "catalog_project": "dp-catalog-f9b7a7d6",
+  "started_at": "2026-12-03T17:34:40.326757+00:00",
+  "checks": [
+    {
+      "name": "ops_exact_scope",
+      "pass": true
+    },
+    {
+      "name": "ops_cross_scope_empty",
+      "pass": true
+    },
+    {
+      "name": "ops_write_denied",
+      "pass": true
+    },
+    {
+      "name": "ops_system_catalog_denied",
+      "pass": true
+    },
+    {
+      "name": "finance_exact_scope",
+      "pass": true
+    },
+    {
+      "name": "finance_cross_scope_empty",
+      "pass": true
+    },
+    {
+      "name": "finance_write_denied",
+      "pass": true
+    },
+    {
+      "name": "finance_system_catalog_denied",
+      "pass": true
+    },
+    {
+      "name": "missing_password_denied",
+      "pass": true
+    },
+    {
+      "name": "wrong_password_denied",
+      "pass": true
+    },
+    {
+      "name": "unknown_user_denied",
+      "pass": true
+    },
+    {
+      "name": "impersonation_denied",
+      "pass": true
+    },
+    {
+      "name": "insecure_http_denied",
+      "pass": true
+    },
+    {
+      "name": "unauthenticated_audit_post_denied",
+      "pass": true
+    },
+    {
+      "name": "audit_20261203_173516_00002_aczdk",
+      "pass": true
+    },
+    {
+      "name": "audit_20261203_173520_00004_aczdk",
+      "pass": true
+    },
+    {
+      "name": "audit_20261203_173520_00005_aczdk",
+      "pass": true
+    },
+    {
+      "name": "audit_20261203_173522_00006_aczdk",
+      "pass": true
+    },
+    {
+      "name": "audit_20261203_173523_00008_aczdk",
+      "pass": true
+    },
+    {
+      "name": "audit_20261203_173523_00009_aczdk",
+      "pass": true
+    },
+    {
+      "name": "audit_20261203_173526_00010_aczdk",
+      "pass": true
+    },
+    {
+      "name": "source_admin_trino_stopped",
+      "pass": true
+    },
+    {
+      "name": "trino_healthy",
+      "pass": true
+    }
+  ],
+  "stage": "accepted",
+  "trino_image": "sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
+  "audit_image": "sha256:0fa93b3ec99212ad6f0b68a22ef57e0f309e6eae9c268a39bee79624d2382526",
+  "trino_version": "484",
+  "correlated_audit": [
+    {
+      "query_id": "20261203_173516_00002_aczdk",
+      "user": "ops",
+      "principal": "ops",
+      "query_state": "FINISHED",
+      "error": null,
+      "received_at": "2026-12-03T17:35:18.735816+00:00"
+    },
+    {
+      "query_id": "20261203_173520_00004_aczdk",
+      "user": "ops",
+      "principal": "ops",
+      "query_state": "FAILED",
+      "error": "PERMISSION_DENIED",
+      "received_at": "2026-12-03T17:35:20.774297+00:00"
+    },
+    {
+      "query_id": "20261203_173520_00005_aczdk",
+      "user": "ops",
+      "principal": "ops",
+      "query_state": "FAILED",
+      "error": "PERMISSION_DENIED",
+      "received_at": "2026-12-03T17:35:20.905502+00:00"
+    },
+    {
+      "query_id": "20261203_173522_00006_aczdk",
+      "user": "finance",
+      "principal": "finance",
+      "query_state": "FINISHED",
+      "error": null,
+      "received_at": "2026-12-03T17:35:22.656963+00:00"
+    },
+    {
+      "query_id": "20261203_173523_00008_aczdk",
+      "user": "finance",
+      "principal": "finance",
+      "query_state": "FAILED",
+      "error": "PERMISSION_DENIED",
+      "received_at": "2026-12-03T17:35:23.168842+00:00"
+    },
+    {
+      "query_id": "20261203_173523_00009_aczdk",
+      "user": "finance",
+      "principal": "finance",
+      "query_state": "FAILED",
+      "error": "PERMISSION_DENIED",
+      "received_at": "2026-12-03T17:35:23.273157+00:00"
+    },
+    {
+      "query_id": "20261203_173526_00010_aczdk",
+      "user": "finance",
+      "principal": "ops",
+      "query_state": "FAILED",
+      "error": "PERMISSION_DENIED",
+      "received_at": "2026-12-03T17:35:26.220427+00:00"
+    }
+  ],
+  "policy": {
+    "principals": [
+      {
+        "principal": "(.*)",
+        "principal_to_user": "$1",
+        "allow": true
+      }
+    ],
+    "impersonation": [
+      {
+        "original_user": ".*",
+        "new_user": ".*",
+        "allow": false
+      }
+    ],
+    "catalogs": [
+      {
+        "user": "ops|finance",
+        "catalog": "lake",
+        "allow": "read-only"
+      }
+    ],
+    "tables": [
+      {
+        "user": "ops",
+        "catalog": "lake",
+        "schema": "compat",
+        "table": "payments",
+        "privileges": [
+          "SELECT"
+        ],
+        "filter": "id = 1"
+      },
+      {
+        "user": "finance",
+        "catalog": "lake",
+        "schema": "compat",
+        "table": "payments",
+        "privileges": [
+          "SELECT"
+        ],
+        "filter": "id = 2"
+      }
+    ]
+  },
+  "auth_services_stopped": true,
+  "catalog_services_stopped": true,
+  "finished_at": "2026-12-03T17:36:01.431277+00:00"
+}

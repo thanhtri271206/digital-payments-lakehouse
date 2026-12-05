@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "project": "dp-catalog-f9b7a7d6",
+  "trino_health": "healthy",
+  "metadata_survived_restart": true,
+  "observed_rows": [
+    [
+      1,
+      9223372036854775807
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "services_stopped": true
+}

@@ -1,0 +1,11 @@
+/docker/catalog/* text eol=lf
+/docker/compose.catalog.yml text eol=lf
+/scripts/accept_catalog.py text eol=lf
+/scripts/write_catalog_fixture.py text eol=lf
+/docker/dbt/* text eol=lf
+/docker/compose.dbt.yml text eol=lf
+/tools/dbt/* text eol=lf
+/dbt/** text eol=lf
+/scripts/start_thrift.py text eol=lf
+/scripts/dbt_fixture.py text eol=lf
+/scripts/accept_dbt_writer.py text eol=lf

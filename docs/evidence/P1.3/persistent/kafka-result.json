@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-03T16:07:20.357085+00:00",
+  "project": "dp-live-4bd797d2",
+  "partitions": 57,
+  "latest_offset_sum": 253,
+  "offsets_preserved": true,
+  "container_replaced": true,
+  "kafka_stopped": true
+}

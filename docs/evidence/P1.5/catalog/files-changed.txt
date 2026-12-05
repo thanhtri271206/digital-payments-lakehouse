@@ -1,0 +1,28 @@
+P1.5a catalog batch files (not prior unrelated dirty work):
+.gitattributes
+README.md
+docker/compose.catalog.yml
+docker/catalog/Dockerfile.hms
+docker/catalog/start-hms.sh
+docker/catalog/candidates.json
+scripts/accept_catalog.py
+scripts/write_catalog_fixture.py
+docs/README.md
+docs/planning/catalog_compatibility.md
+docs/planning/implementation_roadmap.md
+docs/planning/phases/phase_01_foundation.md
+docs/planning/state/project-state.md
+docs/planning/state/sessions/2026-12-04-p1-5-catalog.md
+docs/learning/P1.5/2026-12-04-catalog.md
+docs/evidence/P1.5/2026-12-04-catalog.md
+docs/evidence/P1.5/catalog/attempt-01.json
+docs/evidence/P1.5/catalog/attempt-02.json
+docs/evidence/P1.5/catalog/attempt-03.json
+docs/evidence/P1.5/catalog/restart.json
+docs/evidence/P1.5/catalog/unit.xml
+docs/evidence/P1.5/catalog/files-changed.txt
+
+Private ignored artifacts: data/compatibility/p15-catalog-01 through -03,
+.tmp/p15-downloads/postgresql-42.7.12.jar and .tmp/p15-unit.xml.
+User added model key to .env; assistant only checked presence, did not modify or archive it.
+No production/backup/recovery volume modified. New fixture images/volumes retained stopped.

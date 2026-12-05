@@ -5,6 +5,15 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      external_stack:
+        description: Run disposable MinIO/S3A check (not required for host/local CI)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
   lint:
@@ -20,20 +29,21 @@ jobs:
           python-version: "3.12"
 
       - name: Install uv
-        run: pip install uv
+        run: pip install uv==0.12.3
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
       - name: Run Ruff Linter
-        run: uv run ruff check .
+        run: uv run --locked ruff check src tests scripts
 
       - name: Run Ruff Formatter Check
-        run: uv run ruff format --check .
+        run: uv run --locked ruff format --check src tests scripts
 
-  test:
-    name: Unit & Integration Tests
+  unit:
+    name: Required unit and contract tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -44,10 +54,100 @@ jobs:
           python-version: "3.12"
 
       - name: Install uv
-        run: pip install uv
+        run: pip install uv==0.12.3
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
       - name: Run Pytest
-        run: uv run pytest -v
+        run: uv run --locked pytest tests/unit --fail-on-skip -v --junitxml=reports/unit.xml
+
+      - name: Retain unit results
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-results
+          path: reports/
+
+  spark:
+    name: Required local Spark and Delta integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build locked Java 17 Spark image
+        run: docker build -f docker/spark/Dockerfile -t digital-payments-spark:ci .
+      - name: Run local integrations without external services
+        run: |
+          mkdir -p reports
+          docker run --rm --network none --hostname localhost --memory 6g --cpus 2 \
+            -e SPARK_LOCAL_IP=127.0.0.1 \
+            -e 'PYSPARK_SUBMIT_ARGS=--master local[2] --driver-memory 2g pyspark-shell' \
+            --mount "type=bind,source=$PWD/tests,target=/app/tests,readonly" \
+            --mount "type=bind,source=$PWD/config,target=/app/config,readonly" \
+            --mount "type=bind,source=$PWD/reports,target=/reports" \
+            --entrypoint python digital-payments-spark:ci \
+            -m pytest tests/integration --fail-on-skip -v -p no:cacheprovider --junitxml=/reports/spark.xml
+      - name: Prove setup, assertion and unexpected skip fail
+        run: |
+          docker run --rm --network none --hostname localhost --memory 6g --cpus 2 \
+            -e SPARK_LOCAL_IP=127.0.0.1 \
+            -e 'PYSPARK_SUBMIT_ARGS=--master local[2] --driver-memory 2g pyspark-shell' \
+            --mount "type=bind,source=$PWD/tests,target=/app/tests,readonly" \
+            --mount "type=bind,source=$PWD/scripts,target=/app/scripts,readonly" \
+            --mount "type=bind,source=$PWD/reports,target=/reports" \
+            --entrypoint python digital-payments-spark:ci \
+            scripts/verify_test_failures.py --reports /reports
+      - name: Retain integration and failure-injection results
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: spark-results
+          path: reports/
+
+  external-stack:
+    name: Opt-in external MinIO and S3A integration
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.external_stack }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build locked Spark image
+        run: docker build -f docker/spark/Dockerfile -t digital-payments-spark:ci .
+      - name: Start disposable synthetic-data object store
+        run: |
+          docker network create p1-2-ci
+          docker run -d --name p1-2-ci-minio --network p1-2-ci -p 127.0.0.1:9000:9000 \
+            -e MINIO_ROOT_USER=ci-access -e MINIO_ROOT_PASSWORD=ci-test-only-password \
+            pgsty/silo:latest server /data
+          for attempt in {1..30}; do
+            if curl --fail --silent http://localhost:9000/minio/health/ready; then break; fi
+            sleep 2
+          done
+          curl --fail http://localhost:9000/minio/health/ready
+      - name: Run isolated S3A and Delta round trip
+        run: |
+          mkdir -p reports
+          docker run --rm --network p1-2-ci --memory 6g --cpus 2 \
+            -e MINIO_ENDPOINT=http://p1-2-ci-minio:9000 \
+            -e MINIO_ACCESS_KEY=ci-access -e MINIO_SECRET_KEY=ci-test-only-password \
+            -e 'PYSPARK_SUBMIT_ARGS=--master local[2] --driver-memory 2g pyspark-shell' \
+            --mount "type=bind,source=$PWD/tests,target=/app/tests,readonly" \
+            --mount "type=bind,source=$PWD/reports,target=/reports" \
+            --entrypoint python digital-payments-spark:ci \
+            -m pytest tests/external --fail-on-skip -v -p no:cacheprovider --junitxml=/reports/external.xml
+      - name: Retain external results
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-results
+          path: reports/
+      - name: Remove only this job's disposable resources
+        if: ${{ always() }}
+        run: |
+          if docker container inspect p1-2-ci-minio >/dev/null 2>&1; then
+            docker rm -fv p1-2-ci-minio
+          fi
+          if docker network inspect p1-2-ci >/dev/null 2>&1; then
+            docker network rm p1-2-ci
+          fi

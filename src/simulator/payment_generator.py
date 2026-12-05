@@ -19,9 +19,10 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-import yaml
 from faker import Faker
 
+from digital_payments_lakehouse.runtime_config import load_config, resolve_connections
+from simulator.delivery import publish_events, write_outbox
 from simulator.models import (
     AnomalyType,
     EventType,
@@ -41,6 +42,8 @@ class PaymentSimulator:
         self,
         config_path: str | Path = "config/config.yaml",
         seed: int = 20260930,
+        *,
+        connection_overrides: dict[str, str | None] | None = None,
     ) -> None:
         """Initialize the simulator with configuration and deterministic random generator.
 
@@ -49,7 +52,7 @@ class PaymentSimulator:
             seed: Deterministic random seed (default 20260930).
         """
         self.config_path = Path(config_path)
-        self.config = self._load_config(self.config_path)
+        self.config = load_config(self.config_path)
 
         # Fallback to config default_seed if specified, but respect explicit seed argument
         cfg_seed = (
@@ -78,26 +81,9 @@ class PaymentSimulator:
         self.poison_record_rate = rates.get("poison_record_rate", 0.002)
         self.terminal_conflict_rate = rates.get("terminal_conflict_rate", 0.001)
 
-        # Connection configs
-        kafka_cfg = (
-            self.config.get("kafka", {}) if isinstance(self.config, dict) else {}
-        )
-        self.kafka_bootstrap_servers = kafka_cfg.get(
-            "bootstrap_servers", "localhost:9092"
-        )
-        self.kafka_topic_payment_events = kafka_cfg.get(
-            "topic_payment_events", "payment.events.raw"
-        )
-
-        minio_cfg = (
-            self.config.get("minio", {}) if isinstance(self.config, dict) else {}
-        )
-        self.minio_endpoint = minio_cfg.get("endpoint_url", "http://localhost:9000")
-        self.minio_access_key = minio_cfg.get("access_key", "admin")
-        self.minio_secret_key = minio_cfg.get("secret_key", "password123")
-        self.minio_ground_truth_bucket = minio_cfg.get(
-            "bucket_ground_truth", "ground-truth"
-        )
+        connections = resolve_connections(self.config, overrides=connection_overrides)
+        for name in connections.__dataclass_fields__:
+            setattr(self, name, getattr(connections, name))
 
         # Fixed master entity pools for realistic relationships
         self.users = [f"usr_{1000 + i}" for i in range(200)]
@@ -105,20 +91,6 @@ class PaymentSimulator:
         self.channels = [c.value for c in PaymentChannel]
         self.methods = [m.value for m in PaymentMethod]
         self.currency = "VND"
-
-    def _load_config(self, path: Path) -> dict[str, Any]:
-        """Safely load YAML configuration file."""
-        if not path.exists():
-            logger.warning(
-                "Config file %s not found. Using default configurations.", path
-            )
-            return {}
-        try:
-            with open(path, encoding="utf-8") as f:
-                return yaml.safe_load(f) or {}
-        except Exception as e:
-            logger.error("Failed to parse YAML config at %s: %s", path, e)
-            return {}
 
     def _deterministic_uuid(self) -> str:
         """Generate a reproducible UUIDv4 using self.rng."""
@@ -512,6 +484,7 @@ class PaymentSimulator:
         minio_bucket: str | None = None,
         minio_key: str | None = None,
         kafka_topic: str | None = None,
+        event_outbox: str | Path | None = None,
         dry_run: bool = False,
         as_dict: bool = True,
     ) -> tuple[list[dict[str, Any] | PaymentEvent], list[GroundTruthRecord]]:
@@ -564,6 +537,8 @@ class PaymentSimulator:
 
         # Convert to dicts if required for serialization/output
         event_payloads = [e.to_dict() for e in all_events]
+        if event_outbox is not None:
+            write_outbox(event_payloads, event_outbox)
 
         # Publish to Kafka or Dry Run
         if dry_run:
@@ -696,55 +671,13 @@ class PaymentSimulator:
                 bucket,
                 object_key,
             )
-        except Exception as e:
-            logger.warning(
-                "Could not upload Ground Truth to MinIO (endpoint=%s, bucket=%s): %s",
-                self.minio_endpoint,
-                bucket,
-                e,
-            )
+        except Exception:
+            raise RuntimeError("Required Ground Truth publication failed") from None
 
     def _publish_to_kafka(self, events: list[dict[str, Any]], topic: str) -> None:
-        """Stream events to Kafka topic using confluent-kafka producer."""
-        try:
-            from confluent_kafka import Producer
-
-            conf = {
-                "bootstrap.servers": self.kafka_bootstrap_servers,
-                "client.id": "payment-simulator-producer",
-            }
-            producer = Producer(conf)
-
-            delivered_count = 0
-
-            def delivery_report(err: Any, msg: Any) -> None:
-                nonlocal delivered_count
-                if err is not None:
-                    logger.error("Message delivery failed: %s", err)
-                else:
-                    delivered_count += 1
-
-            for ev in events:
-                tx_id = ev["transaction_id"]
-                payload = json.dumps(ev, default=str).encode("utf-8")
-                producer.produce(
-                    topic=topic,
-                    key=tx_id.encode("utf-8"),
-                    value=payload,
-                    callback=delivery_report,
-                )
-                producer.poll(0)
-
-            producer.flush(timeout=15.0)
-            logger.info(
-                "Delivered %d/%d events to Kafka topic '%s'",
-                delivered_count,
-                len(events),
-                topic,
-            )
-        except Exception as e:
-            logger.error("Kafka publishing error: %s", e)
-            raise
+        """Return only after every event is acknowledged; partial delivery raises."""
+        publish_events(events, topic, self.kafka_bootstrap_servers)
+        logger.info("Kafka publication acknowledged: events=%d", len(events))
 
     def _handle_dry_run(
         self,
@@ -790,7 +723,14 @@ def main() -> None:
         "--n-tx", type=int, default=50, help="Number of transactions to generate"
     )
     parser.add_argument(
-        "--kafka-topic", default="payment.events.raw", help="Target Kafka topic"
+        "--kafka-topic", default=None, help="Target Kafka topic (overrides env/config)"
+    )
+    parser.add_argument("--kafka-bootstrap", default=None)
+    parser.add_argument("--minio-endpoint", default=None)
+    parser.add_argument(
+        "--event-outbox",
+        default=None,
+        help="New durable JSON event artifact before Kafka (never overwrite)",
     )
     parser.add_argument(
         "--export-gt",
@@ -808,12 +748,22 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    simulator = PaymentSimulator(config_path=args.config, seed=args.seed)
+    simulator = PaymentSimulator(
+        config_path=args.config,
+        seed=args.seed,
+        connection_overrides={
+            "kafka_bootstrap_servers": args.kafka_bootstrap,
+            "kafka_topic_payment_events": args.kafka_topic,
+            "minio_endpoint": args.minio_endpoint,
+            "minio_ground_truth_bucket": args.minio_bucket,
+        },
+    )
     simulator.generate_batch(
         n_transactions=args.n_tx,
         export_gt_path=args.export_gt,
         minio_bucket=args.minio_bucket,
-        kafka_topic=args.kafka_topic if not args.dry_run else None,
+        kafka_topic=simulator.kafka_topic_payment_events if not args.dry_run else None,
+        event_outbox=args.event_outbox,
         dry_run=args.dry_run,
     )
 

@@ -1,0 +1,8 @@
+{
+  "mode": "loss",
+  "status": "PASS",
+  "initial_bronze_rows": 3,
+  "checkpoint_offset": 3,
+  "deleted_before_offset": 6,
+  "strict_missing_offsets_rejected": true
+}

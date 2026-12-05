@@ -1,0 +1,902 @@
+{
+  "status": "PASS",
+  "stage": "accepted",
+  "project": "dp-dbt-8a708aad",
+  "catalog_project": "dp-catalog-f9b7a7d6",
+  "schema": "p15_dbt_8a708aad",
+  "bucket": "p15-dbt-8a708aad",
+  "started_at": "2026-12-03T18:04:41.011543+00:00",
+  "checks": [
+    {
+      "name": "dbt_runtime_versions",
+      "pass": true,
+      "observed": {
+        "dbt-core": "1.12.8",
+        "dbt-spark": "1.11.1",
+        "PyHive": "0.7.0",
+        "thrift": "0.22.0",
+        "pure-sasl": "0.6.2"
+      },
+      "expected": {
+        "dbt-core": "1.12.8",
+        "dbt-spark": "1.11.1",
+        "PyHive": "0.7.0",
+        "thrift": "0.22.0",
+        "pure-sasl": "0.6.2"
+      }
+    },
+    {
+      "name": "trino_version",
+      "pass": true,
+      "observed": [
+        [
+          "484"
+        ]
+      ],
+      "expected": [
+        [
+          "484"
+        ]
+      ]
+    },
+    {
+      "name": "writer_has_no_host_ports",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "consumer_cannot_connect_writer_interfaces",
+      "pass": true,
+      "observed": [
+        false,
+        false
+      ],
+      "expected": [
+        false,
+        false
+      ]
+    },
+    {
+      "name": "initial-build_model_configuration",
+      "pass": true,
+      "observed": {
+        "materialized": "incremental",
+        "incremental_strategy": "merge",
+        "unique_key": "id",
+        "file_format": "delta"
+      },
+      "expected": {
+        "materialized": "incremental",
+        "incremental_strategy": "merge",
+        "unique_key": "id",
+        "file_format": "delta"
+      }
+    },
+    {
+      "name": "initial-build_compiled_merge",
+      "pass": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "name": "initial-build_trino_exact",
+      "pass": true,
+      "observed": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          1,
+          5,
+          "2026-12-04 01:00:00"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          1,
+          5,
+          "2026-12-04 01:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "initial-build_spark_exact",
+      "pass": true,
+      "observed": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          1,
+          5,
+          "2026-12-04 01:00:00"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          1,
+          5,
+          "2026-12-04 01:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "initial-build_source_shape",
+      "pass": true,
+      "observed": [
+        2,
+        2
+      ],
+      "expected": [
+        2,
+        2
+      ]
+    },
+    {
+      "name": "same-input-rerun_model_configuration",
+      "pass": true,
+      "observed": {
+        "materialized": "incremental",
+        "incremental_strategy": "merge",
+        "unique_key": "id",
+        "file_format": "delta"
+      },
+      "expected": {
+        "materialized": "incremental",
+        "incremental_strategy": "merge",
+        "unique_key": "id",
+        "file_format": "delta"
+      }
+    },
+    {
+      "name": "same-input-rerun_compiled_merge",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "same-input-rerun_trino_exact",
+      "pass": true,
+      "observed": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          1,
+          5,
+          "2026-12-04 01:00:00"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          1,
+          5,
+          "2026-12-04 01:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "same-input-rerun_spark_exact",
+      "pass": true,
+      "observed": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          1,
+          5,
+          "2026-12-04 01:00:00"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          1,
+          5,
+          "2026-12-04 01:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "same-input-rerun_source_shape",
+      "pass": true,
+      "observed": [
+        2,
+        2
+      ],
+      "expected": [
+        2,
+        2
+      ]
+    },
+    {
+      "name": "update-build_model_configuration",
+      "pass": true,
+      "observed": {
+        "materialized": "incremental",
+        "incremental_strategy": "merge",
+        "unique_key": "id",
+        "file_format": "delta"
+      },
+      "expected": {
+        "materialized": "incremental",
+        "incremental_strategy": "merge",
+        "unique_key": "id",
+        "file_format": "delta"
+      }
+    },
+    {
+      "name": "update-build_compiled_merge",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "update-build_trino_exact",
+      "pass": true,
+      "observed": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          2,
+          0,
+          "2026-12-04 02:00:00"
+        ],
+        [
+          3,
+          1,
+          100,
+          "2026-12-04 03:00:00"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          2,
+          0,
+          "2026-12-04 02:00:00"
+        ],
+        [
+          3,
+          1,
+          100,
+          "2026-12-04 03:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "update-build_spark_exact",
+      "pass": true,
+      "observed": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          2,
+          0,
+          "2026-12-04 02:00:00"
+        ],
+        [
+          3,
+          1,
+          100,
+          "2026-12-04 03:00:00"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          2,
+          0,
+          "2026-12-04 02:00:00"
+        ],
+        [
+          3,
+          1,
+          100,
+          "2026-12-04 03:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "update-build_source_shape",
+      "pass": true,
+      "observed": [
+        5,
+        3
+      ],
+      "expected": [
+        5,
+        3
+      ]
+    },
+    {
+      "name": "invalid_sql_model_error",
+      "pass": true,
+      "observed": [
+        "error"
+      ],
+      "expected": [
+        "error"
+      ]
+    },
+    {
+      "name": "invalid_sql_expected_cause",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "invalid_sql_preserved_commit",
+      "pass": true,
+      "observed": {
+        "rows": [
+          [
+            1,
+            1,
+            9223372036854775807,
+            "2026-12-04 00:00:00"
+          ],
+          [
+            2,
+            2,
+            0,
+            "2026-12-04 02:00:00"
+          ],
+          [
+            3,
+            1,
+            100,
+            "2026-12-04 03:00:00"
+          ]
+        ],
+        "delta_version": 2,
+        "source_rows": 5,
+        "source_unique_ids": 3
+      },
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            9223372036854775807,
+            "2026-12-04 00:00:00"
+          ],
+          [
+            2,
+            2,
+            0,
+            "2026-12-04 02:00:00"
+          ],
+          [
+            3,
+            1,
+            100,
+            "2026-12-04 03:00:00"
+          ]
+        ],
+        "delta_version": 2,
+        "source_rows": 5,
+        "source_unique_ids": 3
+      }
+    },
+    {
+      "name": "outage_expected_connection_cause",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "reader_survives_writer_outage",
+      "pass": true,
+      "observed": [
+        [
+          3
+        ]
+      ],
+      "expected": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "name": "writer_container_replaced",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "metadata_and_commit_survived_recreate",
+      "pass": true,
+      "observed": {
+        "rows": [
+          [
+            1,
+            1,
+            9223372036854775807,
+            "2026-12-04 00:00:00"
+          ],
+          [
+            2,
+            2,
+            0,
+            "2026-12-04 02:00:00"
+          ],
+          [
+            3,
+            1,
+            100,
+            "2026-12-04 03:00:00"
+          ]
+        ],
+        "delta_version": 2,
+        "source_rows": 5,
+        "source_unique_ids": 3
+      },
+      "expected": {
+        "rows": [
+          [
+            1,
+            1,
+            9223372036854775807,
+            "2026-12-04 00:00:00"
+          ],
+          [
+            2,
+            2,
+            0,
+            "2026-12-04 02:00:00"
+          ],
+          [
+            3,
+            1,
+            100,
+            "2026-12-04 03:00:00"
+          ]
+        ],
+        "delta_version": 2,
+        "source_rows": 5,
+        "source_unique_ids": 3
+      }
+    },
+    {
+      "name": "recovered-rerun_model_configuration",
+      "pass": true,
+      "observed": {
+        "materialized": "incremental",
+        "incremental_strategy": "merge",
+        "unique_key": "id",
+        "file_format": "delta"
+      },
+      "expected": {
+        "materialized": "incremental",
+        "incremental_strategy": "merge",
+        "unique_key": "id",
+        "file_format": "delta"
+      }
+    },
+    {
+      "name": "recovered-rerun_compiled_merge",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "recovered-rerun_trino_exact",
+      "pass": true,
+      "observed": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          2,
+          0,
+          "2026-12-04 02:00:00"
+        ],
+        [
+          3,
+          1,
+          100,
+          "2026-12-04 03:00:00"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          2,
+          0,
+          "2026-12-04 02:00:00"
+        ],
+        [
+          3,
+          1,
+          100,
+          "2026-12-04 03:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "recovered-rerun_spark_exact",
+      "pass": true,
+      "observed": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          2,
+          0,
+          "2026-12-04 02:00:00"
+        ],
+        [
+          3,
+          1,
+          100,
+          "2026-12-04 03:00:00"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          2,
+          0,
+          "2026-12-04 02:00:00"
+        ],
+        [
+          3,
+          1,
+          100,
+          "2026-12-04 03:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "recovered-rerun_source_shape",
+      "pass": true,
+      "observed": [
+        5,
+        3
+      ],
+      "expected": [
+        5,
+        3
+      ]
+    },
+    {
+      "name": "original_fixture_unchanged",
+      "pass": true,
+      "observed": [
+        [
+          1,
+          9223372036854775807
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          9223372036854775807
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  ],
+  "dbt_runs": {
+    "initial-build": [
+      {
+        "unique_id": "model.payments_compatibility.payments",
+        "status": "success"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_amount_minor.818d2bb889",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_event_time.ad973d9f6e",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_id.df64f33b67",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_revision.800cafbeb2",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.unique_payments_id.c8a2b0825e",
+        "status": "pass"
+      }
+    ],
+    "same-input-rerun": [
+      {
+        "unique_id": "model.payments_compatibility.payments",
+        "status": "success"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_amount_minor.818d2bb889",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_event_time.ad973d9f6e",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_id.df64f33b67",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_revision.800cafbeb2",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.unique_payments_id.c8a2b0825e",
+        "status": "pass"
+      }
+    ],
+    "update-build": [
+      {
+        "unique_id": "model.payments_compatibility.payments",
+        "status": "success"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_amount_minor.818d2bb889",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_event_time.ad973d9f6e",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_id.df64f33b67",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_revision.800cafbeb2",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.unique_payments_id.c8a2b0825e",
+        "status": "pass"
+      }
+    ],
+    "recovered-rerun": [
+      {
+        "unique_id": "model.payments_compatibility.payments",
+        "status": "success"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_amount_minor.818d2bb889",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_event_time.ad973d9f6e",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_id.df64f33b67",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.not_null_payments_revision.800cafbeb2",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.payments_compatibility.unique_payments_id.c8a2b0825e",
+        "status": "pass"
+      }
+    ]
+  },
+  "images": {
+    "P15_SPARK_IMAGE": "sha256:0fa93b3ec99212ad6f0b68a22ef57e0f309e6eae9c268a39bee79624d2382526",
+    "P15_DBT_IMAGE": "sha256:07b5950adb1c27bc43e8a06fb7aae123abcd1f996c3d004148fe7b92f8790d69",
+    "P15_TRINO_IMAGE": "trinodb/trino@sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1"
+  },
+  "source_sha256": {
+    "scripts/accept_dbt_writer.py": "98e98e0508c030d38667dbc27428db8145012ca37af498be95f554568d15f4ac",
+    "scripts/start_thrift.py": "b7b96c5ef5595828deac4d2869fb7ed4ce17e90281920d72ef9439eabd70ba0a",
+    "scripts/dbt_fixture.py": "f043dea616dac21fc8a7137e1a7ddd9c7c7f4db15569817db000e6a87b7d8633",
+    "docker/compose.dbt.yml": "1ec0c310401a0191e8ee96b9cea9feea6855d6cdd318917f0a3961fe519f34b6",
+    "docker/dbt/Dockerfile": "a3ce557ca18c2952015627dc3e2b1ce7486ec2900ce8aa94c81ff98d0f75c46a",
+    "tools/dbt/pyproject.toml": "20b72338e1eac202e9de8291c7b1e56df021c191e5bc2fbedde9753299e6bf11",
+    "tools/dbt/uv.lock": "d0fb91b962781c8ccc988cf3fb0b1fe51da91a9b90b3aad1ddce38564c3ba5af",
+    "docker/dbt/candidate.json": "b2b5b16d748734b0322997a0778496882b9d605f370d4b7511dfa045c42c009f",
+    "dbt/dbt_project.yml": "c83e1dc41e9ed645cb39752a864ee6bedb63a7f57033ccbac516658340abcf28",
+    "dbt/models/payments.sql": "b641d075fdbdaaed7d5a649f6b13fb0a77c2614fc4033ec2b84076a26cf6ad7f",
+    "dbt/models/schema.yml": "0da640a081ec73f7694c3e0fde64b8acd2b9af9bec412ab573d4617b0a5dd4b4",
+    "dbt/profiles.yml": "5ad0727e1a7ad249683d509b69576a0bf39639c391619a8d4720d31eda339e17"
+  },
+  "versions": {
+    "dbt-core": "1.12.8",
+    "dbt-spark": "1.11.1",
+    "PyHive": "0.7.0",
+    "thrift": "0.22.0",
+    "pure-sasl": "0.6.2"
+  },
+  "snapshots": {
+    "initial-build": {
+      "rows": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          1,
+          5,
+          "2026-12-04 01:00:00"
+        ]
+      ],
+      "delta_version": 0,
+      "source_rows": 2,
+      "source_unique_ids": 2
+    },
+    "same-input-rerun": {
+      "rows": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          1,
+          5,
+          "2026-12-04 01:00:00"
+        ]
+      ],
+      "delta_version": 1,
+      "source_rows": 2,
+      "source_unique_ids": 2
+    },
+    "update-build": {
+      "rows": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          2,
+          0,
+          "2026-12-04 02:00:00"
+        ],
+        [
+          3,
+          1,
+          100,
+          "2026-12-04 03:00:00"
+        ]
+      ],
+      "delta_version": 2,
+      "source_rows": 5,
+      "source_unique_ids": 3
+    },
+    "recovered-rerun": {
+      "rows": [
+        [
+          1,
+          1,
+          9223372036854775807,
+          "2026-12-04 00:00:00"
+        ],
+        [
+          2,
+          2,
+          0,
+          "2026-12-04 02:00:00"
+        ],
+        [
+          3,
+          1,
+          100,
+          "2026-12-04 03:00:00"
+        ]
+      ],
+      "delta_version": 3,
+      "source_rows": 5,
+      "source_unique_ids": 3
+    }
+  },
+  "invalid_sql_exit": 1,
+  "outage_exit": 2,
+  "writer_services_stopped": true,
+  "catalog_services_stopped": true,
+  "finished_at": "2026-12-03T18:09:28.982670+00:00"
+}

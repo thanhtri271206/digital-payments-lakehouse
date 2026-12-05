@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "name": "image-drift",
+      "pass": true,
+      "exit_code": 1,
+      "expected_error": "dbt image differs from accepted candidate",
+      "no_services_started": true
+    },
+    {
+      "name": "build-drift",
+      "pass": true,
+      "exit_code": 1,
+      "expected_error": "dbt build source changed",
+      "no_services_started": true
+    }
+  ],
+  "source_restored_exactly": true
+}

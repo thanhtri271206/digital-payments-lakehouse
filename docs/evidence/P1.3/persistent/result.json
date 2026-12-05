@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "project": "dp-live-4bd797d2",
+  "checked_at_utc": "2026-12-03T16:02:39.854661+00:00",
+  "stage": "accepted",
+  "legacy_objects": 173,
+  "bootstrap_rerun": true,
+  "scope_denials": 6,
+  "simulator_g0_rows": 2,
+  "replaced_services": 3,
+  "scoped_stream_rows_before": 3,
+  "scoped_stream_rows_after": 5,
+  "checkpoint_resume_without_duplicates": true,
+  "legacy_objects_unchanged": true,
+  "service_credentials_survived_recreate": true,
+  "deployment_stopped": true
+}

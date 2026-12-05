@@ -1,0 +1,30 @@
+# P1.5b isolated authenticated reader; joins only the accepted fixture backend.
+services:
+  trino:
+    image: ${P15_TRINO_IMAGE:?Pinned image required}
+    volumes:
+      - ${P15_AUTH_DIR:?Required}/trino:/etc/trino:ro
+    networks: [backend, audit, inspection]
+    ports: ['127.0.0.1::8443']
+    mem_limit: 4g
+    depends_on:
+      audit: {condition: service_healthy}
+  audit:
+    image: ${P15_AUDIT_IMAGE:?Pinned local Python image required}
+    entrypoint: [python, /probe/trino_audit_sink.py]
+    volumes:
+      - ../scripts/trino_audit_sink.py:/probe/trino_audit_sink.py:ro
+      - ${P15_AUTH_DIR}/audit:/audit
+    networks: [audit]
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://localhost:8081/health", timeout=2)']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+networks:
+  backend:
+    external: true
+    name: ${P15_BACKEND_NETWORK:?Accepted fixture network required}
+  audit: {internal: true}
+  inspection: {}

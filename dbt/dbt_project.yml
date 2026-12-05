@@ -1,0 +1,8 @@
+name: payments_compatibility
+version: '1.0.0'
+config-version: 2
+profile: payments_writer
+model-paths: [models]
+test-paths: [tests]
+flags:
+  send_anonymous_usage_stats: false

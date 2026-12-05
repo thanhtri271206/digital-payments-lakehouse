@@ -1,0 +1,7 @@
+{
+  "scripts/accept_trino_auth.py": "dca557a305a43d7ac83beaac76277a76a7a95e12245482670bb46ffeb86ccc6c",
+  "scripts/trino_audit_sink.py": "68cff3d91dde25c977c948e6a9a8d5d9e723941883e72b65223a8e6ed3876483",
+  "docker/compose.trino-auth.yml": "3e7587731f8d471a9b11c70795649996b6b45b6ed88876c181333211021ca6c7",
+  "docker/catalog/candidates.json": "c0582e0c941d188ed0a4fdc279d2bc340f72a72341a39b2cf32c0a36bae7b41c",
+  "tests/unit/test_trino_audit.py": "02fe4fe11ba4c27e976396ee4d4d1f80874c13980abd2217c77a7c9b52b2c017"
+}

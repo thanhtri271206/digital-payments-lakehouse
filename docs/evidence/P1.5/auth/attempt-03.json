@@ -1,0 +1,354 @@
+{
+  "status": "PASS",
+  "project": "dp-trino-auth-37bde9e4",
+  "catalog_project": "dp-catalog-f9b7a7d6",
+  "started_at": "2026-12-03T17:38:48.088516+00:00",
+  "checks": [
+    {
+      "name": "ops_exact_scope",
+      "pass": true,
+      "observed": [
+        [
+          1,
+          9223372036854775807
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          9223372036854775807
+        ]
+      ]
+    },
+    {
+      "name": "ops_cross_scope_empty",
+      "pass": true,
+      "observed": [
+        [
+          0
+        ]
+      ],
+      "expected": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ops_write_denied",
+      "pass": true,
+      "observed": "PERMISSION_DENIED",
+      "expected": "PERMISSION_DENIED"
+    },
+    {
+      "name": "ops_system_catalog_denied",
+      "pass": true,
+      "observed": "PERMISSION_DENIED",
+      "expected": "PERMISSION_DENIED"
+    },
+    {
+      "name": "finance_exact_scope",
+      "pass": true,
+      "observed": [
+        [
+          2,
+          0
+        ]
+      ],
+      "expected": [
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "finance_cross_scope_empty",
+      "pass": true,
+      "observed": [
+        [
+          0
+        ]
+      ],
+      "expected": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "finance_write_denied",
+      "pass": true,
+      "observed": "PERMISSION_DENIED",
+      "expected": "PERMISSION_DENIED"
+    },
+    {
+      "name": "finance_system_catalog_denied",
+      "pass": true,
+      "observed": "PERMISSION_DENIED",
+      "expected": "PERMISSION_DENIED"
+    },
+    {
+      "name": "missing_password_denied",
+      "pass": true,
+      "observed": 401,
+      "expected": 401
+    },
+    {
+      "name": "wrong_password_denied",
+      "pass": true,
+      "observed": 401,
+      "expected": 401
+    },
+    {
+      "name": "unknown_user_denied",
+      "pass": true,
+      "observed": 401,
+      "expected": 401
+    },
+    {
+      "name": "impersonation_denied",
+      "pass": true,
+      "observed": "PERMISSION_DENIED",
+      "expected": "PERMISSION_DENIED"
+    },
+    {
+      "name": "insecure_http_denied",
+      "pass": true,
+      "observed": "403",
+      "expected": "403"
+    },
+    {
+      "name": "unauthenticated_audit_post_denied",
+      "pass": true,
+      "observed": "401",
+      "expected": "401"
+    },
+    {
+      "name": "audit_20261203_173925_00002_apdwf",
+      "pass": true,
+      "observed": [
+        "ops",
+        "ops",
+        null
+      ],
+      "expected": [
+        "ops",
+        "ops",
+        null
+      ]
+    },
+    {
+      "name": "audit_20261203_173930_00004_apdwf",
+      "pass": true,
+      "observed": [
+        "ops",
+        "ops",
+        "PERMISSION_DENIED"
+      ],
+      "expected": [
+        "ops",
+        "ops",
+        "PERMISSION_DENIED"
+      ]
+    },
+    {
+      "name": "audit_20261203_173930_00005_apdwf",
+      "pass": true,
+      "observed": [
+        "ops",
+        "ops",
+        "PERMISSION_DENIED"
+      ],
+      "expected": [
+        "ops",
+        "ops",
+        "PERMISSION_DENIED"
+      ]
+    },
+    {
+      "name": "audit_20261203_173931_00006_apdwf",
+      "pass": true,
+      "observed": [
+        "finance",
+        "finance",
+        null
+      ],
+      "expected": [
+        "finance",
+        "finance",
+        null
+      ]
+    },
+    {
+      "name": "audit_20261203_173932_00008_apdwf",
+      "pass": true,
+      "observed": [
+        "finance",
+        "finance",
+        "PERMISSION_DENIED"
+      ],
+      "expected": [
+        "finance",
+        "finance",
+        "PERMISSION_DENIED"
+      ]
+    },
+    {
+      "name": "audit_20261203_173932_00009_apdwf",
+      "pass": true,
+      "observed": [
+        "finance",
+        "finance",
+        "PERMISSION_DENIED"
+      ],
+      "expected": [
+        "finance",
+        "finance",
+        "PERMISSION_DENIED"
+      ]
+    },
+    {
+      "name": "audit_20261203_173936_00010_apdwf",
+      "pass": true,
+      "observed": [
+        "finance",
+        "ops",
+        "PERMISSION_DENIED"
+      ],
+      "expected": [
+        "finance",
+        "ops",
+        "PERMISSION_DENIED"
+      ]
+    },
+    {
+      "name": "source_admin_trino_stopped",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "trino_healthy",
+      "pass": true,
+      "observed": "healthy",
+      "expected": "healthy"
+    }
+  ],
+  "stage": "accepted",
+  "source_sha256": {
+    "scripts/accept_trino_auth.py": "dca557a305a43d7ac83beaac76277a76a7a95e12245482670bb46ffeb86ccc6c",
+    "scripts/trino_audit_sink.py": "68cff3d91dde25c977c948e6a9a8d5d9e723941883e72b65223a8e6ed3876483",
+    "docker/compose.trino-auth.yml": "3e7587731f8d471a9b11c70795649996b6b45b6ed88876c181333211021ca6c7",
+    "docker/catalog/candidates.json": "c0582e0c941d188ed0a4fdc279d2bc340f72a72341a39b2cf32c0a36bae7b41c"
+  },
+  "trino_image": "sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
+  "audit_image": "sha256:0fa93b3ec99212ad6f0b68a22ef57e0f309e6eae9c268a39bee79624d2382526",
+  "trino_version": "484",
+  "correlated_audit": [
+    {
+      "query_id": "20261203_173925_00002_apdwf",
+      "user": "ops",
+      "principal": "ops",
+      "query_state": "FINISHED",
+      "error": null,
+      "received_at": "2026-12-03T17:39:28.782312+00:00"
+    },
+    {
+      "query_id": "20261203_173930_00004_apdwf",
+      "user": "ops",
+      "principal": "ops",
+      "query_state": "FAILED",
+      "error": "PERMISSION_DENIED",
+      "received_at": "2026-12-03T17:39:30.514025+00:00"
+    },
+    {
+      "query_id": "20261203_173930_00005_apdwf",
+      "user": "ops",
+      "principal": "ops",
+      "query_state": "FAILED",
+      "error": "PERMISSION_DENIED",
+      "received_at": "2026-12-03T17:39:30.620202+00:00"
+    },
+    {
+      "query_id": "20261203_173931_00006_apdwf",
+      "user": "finance",
+      "principal": "finance",
+      "query_state": "FINISHED",
+      "error": null,
+      "received_at": "2026-12-03T17:39:32.232649+00:00"
+    },
+    {
+      "query_id": "20261203_173932_00008_apdwf",
+      "user": "finance",
+      "principal": "finance",
+      "query_state": "FAILED",
+      "error": "PERMISSION_DENIED",
+      "received_at": "2026-12-03T17:39:32.731162+00:00"
+    },
+    {
+      "query_id": "20261203_173932_00009_apdwf",
+      "user": "finance",
+      "principal": "finance",
+      "query_state": "FAILED",
+      "error": "PERMISSION_DENIED",
+      "received_at": "2026-12-03T17:39:32.844368+00:00"
+    },
+    {
+      "query_id": "20261203_173936_00010_apdwf",
+      "user": "finance",
+      "principal": "ops",
+      "query_state": "FAILED",
+      "error": "PERMISSION_DENIED",
+      "received_at": "2026-12-03T17:39:36.220924+00:00"
+    }
+  ],
+  "policy": {
+    "principals": [
+      {
+        "principal": "(.*)",
+        "principal_to_user": "$1",
+        "allow": true
+      }
+    ],
+    "impersonation": [
+      {
+        "original_user": ".*",
+        "new_user": ".*",
+        "allow": false
+      }
+    ],
+    "catalogs": [
+      {
+        "user": "ops|finance",
+        "catalog": "lake",
+        "allow": "read-only"
+      }
+    ],
+    "tables": [
+      {
+        "user": "ops",
+        "catalog": "lake",
+        "schema": "compat",
+        "table": "payments",
+        "privileges": [
+          "SELECT"
+        ],
+        "filter": "id = 1"
+      },
+      {
+        "user": "finance",
+        "catalog": "lake",
+        "schema": "compat",
+        "table": "payments",
+        "privileges": [
+          "SELECT"
+        ],
+        "filter": "id = 2"
+      }
+    ]
+  },
+  "auth_services_stopped": true,
+  "catalog_services_stopped": true,
+  "finished_at": "2026-12-03T17:40:10.957703+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "FAIL",
+  "project": "dp-catalog-27ea2d91",
+  "stage": "startup",
+  "images": {
+    "POSTGRES": {
+      "candidate_ref": "postgres:16",
+      "digest": "postgres@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+      "id": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+      "size_bytes": 166208812
+    },
+    "HMS": {
+      "candidate_ref": "digital-payments-hms:p1.5",
+      "digest": "digital-payments-hms@sha256:8026e1c7d18fbb87a49d1d365a424aa68c67a88686449c5c1c9e34acff63fe22",
+      "id": "sha256:8026e1c7d18fbb87a49d1d365a424aa68c67a88686449c5c1c9e34acff63fe22",
+      "size_bytes": 642927125
+    },
+    "TRINO": {
+      "candidate_ref": "trinodb/trino:latest",
+      "digest": "trinodb/trino@sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
+      "id": "sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
+      "size_bytes": 1123594175
+    },
+    "MINIO": {
+      "candidate_ref": "pgsty/silo:latest",
+      "digest": "pgsty/silo@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+      "id": "sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329",
+      "size_bytes": 60007956
+    }
+  },
+  "failure_type": "RuntimeError",
+  "services_stopped": true
+}

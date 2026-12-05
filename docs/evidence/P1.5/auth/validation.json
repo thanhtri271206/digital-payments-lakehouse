@@ -1,0 +1,15 @@
+{
+  "source_hashes_match": true,
+  "relative_links_checked": 113,
+  "public_secret_scan_passed": true,
+  "no_running_containers": true,
+  "final_runtime_checks": 23,
+  "correlated_events": 7,
+  "changed_file_count": 20,
+  "junit": {
+    "tests": 110,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

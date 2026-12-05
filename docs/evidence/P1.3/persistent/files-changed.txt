@@ -1,0 +1,34 @@
+Files created or changed in the final P1.3 completion batch (not prior dirty work):
+
+README.md
+docker/docker-compose.yml
+docker/compose.legacy.yml
+docker/compose.admin.yml
+docker/bootstrap-storage.sh
+docker/policies/simulator.json
+docker/policies/spark.json
+scripts/accept_persistent_runtime.py
+scripts/check_service_storage.py
+tests/unit/test_deployment_contract.py
+docs/README.md
+docs/planning/persistent_runtime.md
+docs/planning/implementation_roadmap.md
+docs/planning/phases/phase_01_foundation.md
+docs/planning/state/project-state.md
+docs/planning/state/sessions/2026-12-03-p1-3-complete.md
+docs/reviews/system_consistency_review.md
+docs/learning/P1.3/2026-12-03-persistent-runtime.md
+docs/evidence/P1.3/2026-12-03-persistent-runtime.md
+docs/evidence/P1.3/persistent/result.json
+docs/evidence/P1.3/persistent/kafka-result.json
+docs/evidence/P1.3/persistent/unit.xml
+docs/evidence/P1.3/persistent/files-changed.txt
+
+Generated private/ignored artifacts (credentials are not included in evidence):
+data/deployment/p1-3-accept-01/deployment.env
+data/deployment/p1-3-accept-01/result.json
+data/deployment/p1-3-accept-01/kafka-result.json
+.tmp/p1-3-deployment-unit.xml
+
+Original dp-* containers and source volumes unchanged. Accepted clone volumes now
+belong to the persistent deployment topology and retain probe/IAM changes; no prune.

@@ -1,3 +1,6 @@
+# Runtime configuration for the existing simulator/Bronze/Silver implementation.
+# SRS v4.1 capabilities and proposed budgets are not implemented by this file.
+# Legacy local development credentials remain; see docs/system_consistency_review.md.
 project:
   name: "digital-payments-monitoring-reconciliation"
   canonical_timezone: "UTC"
@@ -20,6 +23,9 @@ partner_degradation:
   alert_baseline_drop_threshold: 0.08
   recovery_success_rate_threshold: 0.95
   recovery_consecutive_windows: 2
+
+silver_processing:
+  shuffle_partitions: 4 # Small local workload; benchmark before increasing.
 
 data_quality:
   circuit_breaker_error_rate: 0.05

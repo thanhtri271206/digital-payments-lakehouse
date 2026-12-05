@@ -1,0 +1,18 @@
+version: 2
+sources:
+  - name: fixture
+    schema: "{{ env_var('P15_SCHEMA') }}"
+    tables:
+      - name: input_events
+models:
+  - name: payments
+    description: "P1.5 compatibility fixture only: latest synthetic revision per ID."
+    columns:
+      - name: id
+        data_tests: [unique, not_null]
+      - name: revision
+        data_tests: [not_null]
+      - name: amount_minor
+        data_tests: [not_null]
+      - name: event_time
+        data_tests: [not_null]

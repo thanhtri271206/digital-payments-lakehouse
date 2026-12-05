@@ -1,0 +1,7 @@
+# Explicit local inspection only; normal main deployment publishes no ports.
+services:
+  minio:
+    networks: [data, inspection]
+    ports: ['127.0.0.1::9000']
+networks:
+  inspection: {}

@@ -1,0 +1,6 @@
+{
+  "mode": "outage",
+  "status": "PASS",
+  "outage_failed_visibly": true,
+  "retained_events": 3
+}

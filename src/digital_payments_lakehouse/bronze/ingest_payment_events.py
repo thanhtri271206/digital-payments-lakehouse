@@ -8,11 +8,8 @@ from __future__ import annotations
 
 import argparse
 import logging
-import os
-from pathlib import Path
 from typing import Any
 
-import yaml
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql.functions import (
     coalesce,
@@ -29,21 +26,17 @@ from pyspark.sql.types import (
     TimestampType,
 )
 
+from digital_payments_lakehouse.runtime_config import (
+    ConfigurationError,
+    load_config,
+    resolve_connections,
+)
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
 logger = logging.getLogger("bronze.ingest_payment_events")
-
-
-def load_config(config_path: str | Path = "config/config.yaml") -> dict[str, Any]:
-    """Load system configuration from YAML file."""
-    path = Path(config_path)
-    if not path.exists():
-        logger.warning("Config %s not found. Using defaults.", config_path)
-        return {}
-    with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
 
 
 def get_spark_session(
@@ -54,28 +47,15 @@ def get_spark_session(
     config: dict[str, Any] | None = None,
 ) -> SparkSession:
     """Initialize and configure SparkSession with Delta Lake and MinIO S3A support."""
-    cfg = config or {}
-    minio_cfg = cfg.get("minio", {})
-
-    endpoint = (
-        minio_endpoint
-        or os.getenv("MINIO_ENDPOINT")
-        or minio_cfg.get("endpoint_url", "http://minio:9000")
+    settings = resolve_connections(
+        config,
+        overrides={
+            "minio_endpoint": minio_endpoint,
+            "minio_access_key": minio_access_key,
+            "minio_secret_key": minio_secret_key,
+        },
     )
-    access_key = (
-        minio_access_key
-        or os.getenv("MINIO_ACCESS_KEY")
-        or minio_cfg.get("access_key", "admin")
-    )
-    secret_key = (
-        minio_secret_key
-        or os.getenv("MINIO_SECRET_KEY")
-        or minio_cfg.get("secret_key", "password123")
-    )
-
-    logger.info(
-        "Initializing SparkSession: endpoint=%s, access_key=%s", endpoint, access_key
-    )
+    logger.info("Initializing SparkSession")
 
     packages = [
         "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3",
@@ -92,9 +72,9 @@ def get_spark_session(
             "spark.sql.catalog.spark_catalog",
             "org.apache.spark.sql.delta.catalog.DeltaCatalog",
         )
-        .config("spark.hadoop.fs.s3a.endpoint", endpoint)
-        .config("spark.hadoop.fs.s3a.access.key", access_key)
-        .config("spark.hadoop.fs.s3a.secret.key", secret_key)
+        .config("spark.hadoop.fs.s3a.endpoint", settings.minio_endpoint)
+        .config("spark.hadoop.fs.s3a.access.key", settings.minio_access_key)
+        .config("spark.hadoop.fs.s3a.secret.key", settings.minio_secret_key)
         .config("spark.hadoop.fs.s3a.path.style.access", "true")
         .config("spark.hadoop.fs.s3a.impl", "org.apache.hadoop.fs.s3a.S3AFileSystem")
         .config("spark.hadoop.fs.s3a.connection.ssl.enabled", "false")
@@ -106,6 +86,18 @@ def get_spark_session(
     )
 
     spark = builder.getOrCreate()
+    # getOrCreate may reuse a context whose S3A credentials cannot be changed by
+    # builder options. Refuse a silently stale endpoint/identity before any I/O.
+    hadoop = spark.sparkContext._jsc.hadoopConfiguration()
+    expected = {
+        "fs.s3a.endpoint": settings.minio_endpoint,
+        "fs.s3a.access.key": settings.minio_access_key,
+        "fs.s3a.secret.key": settings.minio_secret_key,
+    }
+    if any(hadoop.get(key) != value for key, value in expected.items()):
+        raise ConfigurationError(
+            "Existing Spark context has different S3A settings; use a fresh process"
+        )
     spark.sparkContext.setLogLevel("WARN")
     return spark
 
@@ -125,7 +117,7 @@ def read_kafka_stream(
         .option("kafka.bootstrap.servers", bootstrap_servers)
         .option("subscribe", topic)
         .option("startingOffsets", starting_offsets)
-        .option("failOnDataLoss", "false")
+        .option("failOnDataLoss", "true")
         .load()
     )
 
@@ -239,7 +231,7 @@ def main() -> None:
         "--kafka-bootstrap", default=None, help="Kafka bootstrap servers"
     )
     parser.add_argument(
-        "--kafka-topic", default="payment.events.raw", help="Kafka topic"
+        "--kafka-topic", default=None, help="Kafka topic (overrides env/config)"
     )
     parser.add_argument("--minio-endpoint", default=None, help="MinIO S3 endpoint URL")
     parser.add_argument(
@@ -267,15 +259,13 @@ def main() -> None:
     args = parser.parse_args()
 
     config = load_config(args.config)
-    kafka_cfg = config.get("kafka", {})
-
-    bootstrap_servers = (
-        args.kafka_bootstrap
-        or os.getenv("KAFKA_BOOTSTRAP_SERVERS")
-        or kafka_cfg.get("bootstrap_servers", "kafka:29092")
-    )
-    topic = args.kafka_topic or kafka_cfg.get(
-        "topic_payment_events", "payment.events.raw"
+    settings = resolve_connections(
+        config,
+        overrides={
+            "kafka_bootstrap_servers": args.kafka_bootstrap,
+            "kafka_topic_payment_events": args.kafka_topic,
+            "minio_endpoint": args.minio_endpoint,
+        },
     )
 
     spark = get_spark_session(
@@ -286,7 +276,9 @@ def main() -> None:
 
     try:
         raw_stream = read_kafka_stream(
-            spark, bootstrap_servers=bootstrap_servers, topic=topic
+            spark,
+            bootstrap_servers=settings.kafka_bootstrap_servers,
+            topic=settings.kafka_topic_payment_events,
         )
         bronze_df = transform_raw_to_bronze(raw_stream)
 
